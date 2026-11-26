@@ -1,7 +1,7 @@
 # FullDPI Mobil
 
-Türkiye'de DNS zehirleme ve TLS (SNI) tabanlı DPI ile engellenen Discord mobil uygulamasını,
-root gerektirmeden çalıştırmak için küçük bir Android uygulaması. Masaüstü FullDPI'nin mobil
+Seçili bir uygulamanın (şu an Discord) DNS sorgularını şifreleyen ve TLS bağlantılarındaki SNI
+alanını koruyan, root gerektirmeyen küçük bir Android uygulaması. Masaüstü FullDPI'nin mobil
 karşılığıdır.
 
 ## Nasıl çalışır
@@ -9,10 +9,9 @@ karşılığıdır.
 - Yerel bir HTTP proxy (`127.0.0.1:18119`) açılır.
 - Discord uygulamasının trafiği, VPN servisi üzerinden sistem HTTP proxy'sine yönlendirilir.
 - Proxy, alan adlarını sistem DNS'i yerine DNS-over-HTTPS (Cloudflare / Google / Quad9) ile çözer.
-  ISP'nin döndürdüğü `195.175.254.2` yanıtı kabul edilmez.
-- TLS ClientHello kaydı, SNI alanının ortasından bölünerek gönderilir; böylece DPI, SNI'yi tek
-  pakette göremez. Yöntem seçimine göre bölme TLS kaydı seviyesinde, TCP seviyesinde veya ikisinde
-  birden yapılır.
+- TLS ClientHello kaydı, SNI alanının ortasından bölünerek gönderilir; böylece SNI tek pakette
+  bütün olarak görünmez. Yöntem seçimine göre bölme TLS kaydı seviyesinde, TCP seviyesinde veya
+  ikisinde birden yapılır.
 - Root gerekmez. Diğer uygulamalar etkilenmez; yalnızca Discord VPN'e dahil edilir.
 
 ## Gereksinimler
@@ -42,7 +41,7 @@ karşılığıdır.
 
 **Sahte paket (önerilen, varsayılan açık):** Yeni bir ses akışı açıldığında, gerçek paketten önce
 düşük IP TTL değeriyle (4) 2 adet rastgele 64 baytlık sahte UDP paketi gönderilir; ardından TTL
-normale (64) döndürülür. Bu, bazı ağlardaki ses DPI'ını atlatmak için kullanılır. Root gerekmez.
+normale (64) döndürülür. Sahte paketler sunucuya ulaşmadan yolda düşer. Root gerekmez.
 Ses hiç bağlanmıyorsa ana ekrandaki **"Ses için sahte paket (önerilen)"** kutusunu kaldırıp
 (veya tersine işaretleyip) BAŞLAT'ı yeniden deneyin; hangi ayarın daha iyi çalıştığını deneyerek
 bulun. Ayar telefonda saklanır.
@@ -68,9 +67,7 @@ Yöntemler:
 - Discord, sistem HTTP proxy'sini kullanmalıdır. Proxy'yi kullanmayan bağlantılar VPN tünelinde
   atılır.
 - iPhone desteklenmez.
-- Uygulama henüz gerçek bir telefonda test edilmemiştir; yalnızca derlenmiş ve birim testleri
-  geçmiştir.
-- Ağ operatörünüz farklı bir engelleme yöntemi kullanıyorsa bağlantı kurulamayabilir.
+- Sonuç ağdan ağa farklı olabilir; bağlantı kurulmazsa farklı bir yöntem deneyin.
 
 ## Derleme
 
