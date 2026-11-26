@@ -1,0 +1,171 @@
+<ui:FluentWindow x:Class="FullDPI.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+ Title="FullDPI — DPI Bypass &amp; Seçici DNS Yöneticisi" Width="440" Height="640" MinWidth="400" MinHeight="560"
+ Icon="Assets/FullDPI.ico" WindowStartupLocation="CenterScreen" WindowBackdropType="Mica" WindowCornerPreference="Round"
+ ExtendsContentIntoTitleBar="True" Background="{DynamicResource WindowBrush}" Foreground="{DynamicResource TextBrush}"
+ Closing="Window_Closing" StateChanged="Window_StateChanged">
+ <Grid Background="{DynamicResource WindowBrush}">
+  <Grid.RowDefinitions><RowDefinition Height="48"/><RowDefinition Height="*"/><RowDefinition Height="38"/></Grid.RowDefinitions>
+  <ui:TitleBar Margin="40,0,0,0" Title="FullDPI" ButtonsForeground="{DynamicResource TextBrush}"/>
+  <Button Width="34" Height="32" HorizontalAlignment="Left" Margin="6,0,0,0" Click="Menu_Click" Background="Transparent" BorderThickness="0" ToolTip="Menü" AutomationProperties.Name="Menüyü aç veya kapat"><TextBlock Text="☰" FontSize="19"/></Button>
+  <Grid Grid.Row="1">
+   <Grid.ColumnDefinitions><ColumnDefinition x:Name="SidebarColumn" Width="0"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+   <Border x:Name="Sidebar" Visibility="Collapsed" Background="{DynamicResource SidebarBrush}">
+    <DockPanel Margin="10,12,10,18">
+     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="12,0,0,18">
+      <Image Source="Assets/Logo.png" Width="44" Height="44"/><StackPanel VerticalAlignment="Center" Margin="10,0,0,0">
+       <TextBlock Text="FullDPI" FontSize="19" FontWeight="SemiBold"/><TextBlock Text="Seçici bağlantı yöneticisi" FontSize="10" Foreground="{DynamicResource MutedBrush}"/>
+      </StackPanel>
+     </StackPanel>
+     <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="12,0,0,0">
+      <Image Source="{StaticResource ReferenceSettingsIcon}" Width="20" Height="20" Margin="0,0,10,0"/><TextBlock Text="Yönetici (Admin)" FontSize="12" VerticalAlignment="Center"/>
+     </StackPanel>
+     <Grid x:Name="NavHost">
+     <ListBox x:Name="Nav" SelectedIndex="0" SelectionChanged="Nav_SelectionChanged" Loaded="Nav_Loaded" SizeChanged="Nav_SizeChanged" Background="Transparent" BorderThickness="0">
+      <ListBox.Resources><Style TargetType="ListBoxItem"><Setter Property="Padding" Value="12,12"/><Setter Property="Margin" Value="0,3"/><Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+       <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><Border x:Name="NavBody" CornerRadius="6" Padding="{TemplateBinding Padding}" Background="Transparent"><ContentPresenter/></Border><ControlTemplate.Triggers><Trigger Property="IsSelected" Value="True"><Setter TargetName="NavBody" Property="Background" Value="#223F4A5B"/></Trigger><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="NavBody" Property="Background" Value="#164F657B"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+      </Style></ListBox.Resources>
+      <ListBoxItem><StackPanel Orientation="Horizontal"><Image Source="{StaticResource ReferenceHomeIcon}" Width="20" Height="20" Margin="0,0,12,0"/><TextBlock Text="Ana Sayfa" VerticalAlignment="Center"/></StackPanel></ListBoxItem>
+      <ListBoxItem><StackPanel Orientation="Horizontal"><Image Source="{StaticResource ReferenceDomainsIcon}" Width="20" Height="20" Margin="0,0,12,0"/><TextBlock Text="Alan Adı Yöneticisi" VerticalAlignment="Center"/></StackPanel></ListBoxItem>
+      <ListBoxItem><StackPanel Orientation="Horizontal"><Image Source="{StaticResource ReferenceDnsIcon}" Width="20" Height="20" Margin="0,0,12,0"/><TextBlock Text="DNS Ayarları" VerticalAlignment="Center"/></StackPanel></ListBoxItem>
+      <ListBoxItem><StackPanel Orientation="Horizontal"><Image Source="{StaticResource ReferenceSettingsIcon}" Width="20" Height="20" Margin="0,0,12,0"/><TextBlock Text="Genel Ayarlar" VerticalAlignment="Center"/></StackPanel></ListBoxItem>
+      <ListBoxItem><StackPanel Orientation="Horizontal"><Image Source="{StaticResource ReferenceInfoIcon}" Width="20" Height="20" Margin="0,0,12,0"/><TextBlock Text="Hakkında / Tanılama" VerticalAlignment="Center"/></StackPanel></ListBoxItem>
+     </ListBox>
+     <Border x:Name="NavIndicator" Width="3" Height="18" CornerRadius="2" Background="#74CBFF" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="2,0,0,0" IsHitTestVisible="False">
+      <Border.RenderTransform><TranslateTransform x:Name="NavIndicatorPosition"/></Border.RenderTransform>
+     </Border>
+     </Grid>
+    </DockPanel>
+   </Border>
+   <Border Grid.Column="1" Margin="10,0,10,0" Background="{DynamicResource ContentBrush}" CornerRadius="14,0,0,0" ClipToBounds="True">
+    <Grid>
+     <TabControl x:Name="Pages" Background="Transparent" BorderThickness="0" Margin="16,12,16,12" Padding="0" SelectionChanged="Page_SelectionChanged">
+      <TabControl.RenderTransform><TranslateTransform/></TabControl.RenderTransform>
+      <TabControl.Resources><Style TargetType="TabItem"><Setter Property="Visibility" Value="Collapsed"/></Style></TabControl.Resources>
+      <TabItem>
+       <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Margin="0,4,0,0">
+         <Ellipse x:Name="StatusDot" Width="8" Height="8" Margin="0,0,7,0" VerticalAlignment="Center"/>
+         <TextBlock x:Name="StatusLabel" Text="DEVRE DIŞI" FontSize="11" VerticalAlignment="Center"/>
+        </StackPanel>
+        <StackPanel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+         <Button x:Name="ConnectButton" Width="168" Height="168" Click="Connect_Click" Cursor="Hand" HorizontalAlignment="Center" AutomationProperties.Name="Korumayı aç, kapat veya bağlantıyı iptal et">
+          <Button.Template><ControlTemplate TargetType="Button">
+           <Grid>
+            <Ellipse Fill="{TemplateBinding Background}" Opacity="0.18" Margin="-14"/>
+            <Ellipse x:Name="Surface" Fill="{TemplateBinding Background}" Stroke="#40FFFFFF" StrokeThickness="1"/>
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+           </Grid>
+           <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Opacity" Value="0.88"/></Trigger>
+            <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Opacity" Value="0.7"/></Trigger>
+            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Surface" Property="Opacity" Value="0.55"/></Trigger>
+           </ControlTemplate.Triggers>
+          </ControlTemplate></Button.Template>
+          <Image Source="{StaticResource ReferencePowerIcon}" Width="56" Height="56"/>
+         </Button>
+         <TextBlock x:Name="ConnectLabel" Text="KORUMA KAPALI" FontSize="21" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,30,0,0"/>
+         <TextBlock x:Name="ConnectionHint" Style="{StaticResource Caption}" MaxWidth="340" HorizontalAlignment="Center" TextAlignment="Center" Margin="0,6,0,0"/>
+         <TextBlock x:Name="ElapsedLabel" Text="00:00:00" FontSize="15" FontFamily="Consolas" Foreground="{DynamicResource MutedBrush}" HorizontalAlignment="Center" Margin="0,12,0,0"/>
+        </StackPanel>
+        <Border Grid.Row="2" Style="{StaticResource CardStyle}" Padding="16,12" Margin="0,0,0,4">
+         <StackPanel>
+          <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+           <TextBlock Text="DNS" VerticalAlignment="Center" Margin="0,0,12,0" FontWeight="SemiBold"/>
+           <ComboBox x:Name="QuickProviderBox" Grid.Column="1" SelectedValuePath="Tag" SelectionChanged="QuickProvider_SelectionChanged"><ComboBoxItem Tag="Cloudflare" Content="Cloudflare (1.1.1.1)"/><ComboBoxItem Tag="Quad9" Content="Quad9 (9.9.9.9)"/><ComboBoxItem Tag="Google" Content="Google (8.8.8.8)"/><ComboBoxItem Tag="Özel" Content="Özel DNS"/></ComboBox>
+           <ui:Button x:Name="RetestButton" Grid.Column="2" Click="Retest_Click" Margin="8,0,0,0" Padding="8,6" ToolTip="Bağlantıyı yeniden test et"><Image Source="{StaticResource ReferenceRefreshIcon}" Width="18" Height="18"/></ui:Button>
+          </Grid>
+          <DockPanel Margin="0,10,0,0">
+           <ui:Button DockPanel.Dock="Right" Content="Siteleri düzenle" Click="OpenDomains_Click" Padding="8,3" FontSize="12"/>
+           <TextBlock x:Name="TargetCount" Style="{StaticResource Caption}" VerticalAlignment="Center"/>
+          </DockPanel>
+         </StackPanel>
+        </Border>
+        <!-- Kept for code-behind; advanced controls live on the menu pages. -->
+        <StackPanel Visibility="Collapsed">
+         <TextBlock x:Name="DnsTransportLabel"/><TextBlock x:Name="ProfileLabel"/><TextBlock x:Name="EngineLabel"/><TextBlock x:Name="ProbeLabel"/>
+         <RadioButton x:Name="CliRadio" GroupName="QuickEngine" Click="QuickEngine_Click"/><RadioButton x:Name="NativeRadio" GroupName="QuickEngine" Click="QuickEngine_Click"/>
+         <TabControl x:Name="QuickDomainTabs"><TabItem><ListBox x:Name="TargetPreview"/></TabItem><TabItem><ListBox x:Name="ExcludePreview"/></TabItem></TabControl>
+         <Button x:Name="QuickAddButton" Click="OpenDomains_Click"/><Button x:Name="QuickRemoveButton" Click="QuickRemove_Click"/>
+         <Ellipse x:Name="ConnectionRing"/><TextBlock x:Name="ConnectionStateLabel"/><TextBlock x:Name="DnsLabel"/><Border x:Name="EngineBadge"/>
+        </StackPanel>
+       </Grid>
+      </TabItem>
+      <TabItem>
+       <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <StackPanel><TextBlock Text="Alan Adı Yöneticisi" FontSize="27" FontWeight="SemiBold"/><TextBlock Text="Alt alan adları otomatik kapsanır. İstisnalar her zaman önceliklidir." Style="{StaticResource Caption}" Margin="0,10,0,20"/></StackPanel>
+        <TextBlock Grid.Row="1" x:Name="PolicySummary" Style="{StaticResource Caption}" Margin="0,0,0,16"/>
+        <TabControl Grid.Row="2" x:Name="DomainTabs" Background="Transparent" SelectionChanged="Page_SelectionChanged">
+         <TabControl.RenderTransform><TranslateTransform/></TabControl.RenderTransform>
+         <TabControl.Resources><Style TargetType="TabItem"><Setter Property="Visibility" Value="Visible"/></Style></TabControl.Resources>
+         <TabItem Header="Hedef siteler"><ListBox x:Name="TargetList" Margin="0,14,0,0" FontSize="15"/></TabItem>
+         <TabItem Header="İstisna siteler"><ListBox x:Name="ExcludeList" Margin="0,14,0,0" FontSize="15"/></TabItem>
+        </TabControl>
+        <Grid Grid.Row="3" Margin="0,18,0,0" x:Name="DomainEditor"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+         <TextBox x:Name="DomainInput" AutomationProperties.Name="Alan adı" ToolTip="Örnek: discord.com" Margin="0,0,8,0"/>
+         <ui:Button Grid.Column="1" Content="Ekle" Click="AddDomain_Click" Margin="0,0,8,0"/><ui:Button Grid.Column="2" Content="Sil" Click="RemoveDomain_Click" Margin="0,0,8,0"/><ui:Button Grid.Column="3" Content="Discord listesi" Click="RestoreDiscord_Click"/>
+        </Grid>
+       </Grid>
+      </TabItem>
+      <TabItem>
+       <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel x:Name="DnsSettingsEditor">
+        <TextBlock Text="DNS Ayarları" FontSize="27" FontWeight="SemiBold" Margin="0,0,0,22"/>
+        <Border Style="{StaticResource CardStyle}"><StackPanel>
+         <TextBlock Text="Hedefler için DNS sağlayıcısı" FontSize="18" FontWeight="SemiBold"/>
+         <TextBlock Text="Cloudflare, Quad9 ve Google sorguları şifreli HTTPS üzerinden gider. Yalnızca hedef siteler etkilenir; istisnalar adaptör DNS'ini kullanır." Style="{StaticResource Caption}" Margin="0,10,0,18"/>
+         <ComboBox x:Name="ProviderBox" SelectedValuePath="Content" Margin="0,0,0,18"><ComboBoxItem Content="Cloudflare"/><ComboBoxItem Content="Quad9"/><ComboBoxItem Content="Google"/><ComboBoxItem Content="Özel"/></ComboBox>
+         <TextBlock Text="Özel DNS IP adresleri" Margin="0,0,0,8"/><TextBox x:Name="CustomDnsBox" AutomationProperties.Name="Özel DNS IP adresleri" ToolTip="IP adreslerini virgülle ayırın"/>
+         <TextBlock Text="Özel IP sağlayıcısı UDP/TCP 53 kullanır; bu seçimde sorgular şifrelenmez." Style="{StaticResource Caption}" Margin="0,10,0,24"/>
+         <ui:Button Content="Ayarları kaydet" Click="SaveSettings_Click" HorizontalAlignment="Left"/>
+        </StackPanel></Border>
+        <TextBlock Text="Tarayıcıda elle seçilmiş Güvenli DNS bu ayarları atlayabilir. Test başarılıyken yalnızca tarayıcı açılmıyorsa tarayıcının DNS ayarını denetleyin." Style="{StaticResource Caption}" Margin="0,20,0,0"/>
+       </StackPanel></ScrollViewer>
+      </TabItem>
+      <TabItem>
+       <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel x:Name="GeneralSettingsEditor">
+        <TextBlock Text="Genel Ayarlar" FontSize="27" FontWeight="SemiBold" Margin="0,0,0,22"/>
+        <Border Style="{StaticResource CardStyle}"><StackPanel>
+         <TextBlock Text="Paket motoru" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10"/>
+         <ComboBox x:Name="BackendBox" SelectedValuePath="Tag" Margin="0,0,0,16"><ComboBoxItem Tag="GoodbyeDPI" Content="GoodbyeDPI (mevcut motor)"/><ComboBoxItem Tag="Native" Content="C# WinDivert (yeni paket işleyici)"/></ComboBox>
+         <TextBlock Text="C# motor seçenekleri" FontWeight="SemiBold" Margin="0,0,0,10"/>
+         <CheckBox x:Name="QuicBox" Content="UDP 443 / QUIC engelle (sistem geneli)" Margin="0,0,0,10"/>
+         <TextBlock Text="QUIC kuralı istisnalar dahil bütün uygulamalara uygulanır. TCP'ye geçiş süresini istemci belirler; yalnızca UDP kullanan bağlantılar kesilebilir." Style="{StaticResource Caption}" Margin="0,0,0,14"/>
+         <CheckBox x:Name="ReverseBox" Content="Ters sırayla SNI segmentleri gönder" Margin="0,0,0,10"/>
+         <CheckBox x:Name="FakeTcpBox" Content="Gerçek segmentlerden önce düşük TTL sahte TLS" Margin="0,0,0,10"/>
+         <CheckBox x:Name="BadChecksumBox" Content="Sahte TLS checksum değerini boz" Margin="0,0,0,10"/>
+         <CheckBox x:Name="FakeVoiceBox" Content="Deneysel Discord ses el sıkışması desteği" Margin="0,0,0,10"/>
+         <TextBlock Text="Yalnızca belirtilen ses sunucusu IP'lerinde, 50000–65535 portlarında ilk tanınan el sıkışmasına sahte UDP ekler. Ses paketlerine dokunmaz; RTC erişim garantisi sağlamaz." Style="{StaticResource Caption}" Margin="0,0,0,10"/>
+         <TextBox x:Name="VoiceIpBox" ToolTip="Discord ses sunucusu IP'leri, virgülle ayrılmış" AutomationProperties.Name="Discord ses sunucusu IP adresleri" Margin="0,0,0,18"/>
+         <TextBlock Text="DPI bağlantı profili" FontSize="18" FontWeight="SemiBold"/>
+         <TextBlock Text="Otomatik mod alternatif profilleri Discord HTTP/2, manifest ve Gateway bağlantısıyla sınar. Başarılı profilde durur." Style="{StaticResource Caption}" Margin="0,8,0,16"/>
+         <ComboBox x:Name="ProfileBox" SelectedValuePath="Tag" Margin="0,0,0,18"><ComboBoxItem Tag="Auto" Content="Otomatik (önerilen)"/><ComboBoxItem Tag="SniAutoTtl" Content="SNI bölme + otomatik TTL"/><ComboBoxItem Tag="SniCombined" Content="SNI bölme + çift sahte paket"/><ComboBoxItem Tag="AutoTtlCombined" Content="Otomatik TTL + çift sahte paket"/><ComboBoxItem Tag="SniFragment" Content="SNI üzerinden TCP bölme"/><ComboBoxItem Tag="WrongSequence" Content="Ters bölme + sıra numarası"/><ComboBoxItem Tag="Fragment" Content="Yalnızca TCP bölme"/><ComboBoxItem Tag="Checksum" Content="Ters bölme + sağlama toplamı"/><ComboBoxItem Tag="AutoTtl" Content="Otomatik TTL"/><ComboBoxItem Tag="FixedTtl" Content="Sabit TTL (gelişmiş)"/></ComboBox>
+         <TextBlock Text="Sahte paket TTL (C# motor / Sabit TTL profili)" Margin="0,0,0,8"/><TextBox x:Name="TtlBox" AutomationProperties.Name="Sabit TTL" Margin="0,0,0,18"/>
+         <TextBlock Text="Görünüm" Margin="0,0,0,8"/><ComboBox x:Name="ThemeBox" SelectedValuePath="Content" Margin="0,0,0,20"><ComboBoxItem Content="Dark"/><ComboBoxItem Content="Light"/></ComboBox>
+         <CheckBox x:Name="StartupBox" Content="Windows oturum açılışında çalıştır" Margin="0,0,0,14"/><CheckBox x:Name="TrayBox" Content="Kapatırken sistem tepsisine gönder" Margin="0,0,0,22"/>
+         <CheckBox x:Name="BrowserBox" Content="Hedef sitelerde tarayıcı uyumluluğu" Margin="0,0,0,8"/>
+         <TextBlock Text="Yalnızca hedeflerde HTTPS/SVCB DNS duyurularını bastırır; ECH ile alan adının gizlenmesini azaltır. Tarayıcının özel DNS ayarı bu tercihi atlayabilir." Style="{StaticResource Caption}" Margin="0,0,0,18"/>
+         <ui:Button Content="Ayarları kaydet" Click="SaveSettings_Click" HorizontalAlignment="Left"/>
+        </StackPanel></Border>
+       </StackPanel></ScrollViewer>
+      </TabItem>
+      <TabItem>
+       <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,22"><Image Source="Assets/Logo.png" Width="80" Height="80"/><StackPanel VerticalAlignment="Center" Margin="18,0,0,0"><TextBlock Text="FullDPI" FontSize="28" FontWeight="SemiBold"/><TextBlock Text="v1.5.0 · Seçici DPI &amp; şifreli DNS" Style="{StaticResource Caption}" Margin="0,6,0,0"/></StackPanel></StackPanel>
+        <TextBlock Grid.Row="1" Text="Motorun çalışması, Discord erişiminin doğrulanması ve sesli görüşme desteği ayrı durumlardır. Kayıt bağlantı testinin hangi aşamada kaldığını gösterir." Style="{StaticResource Caption}" Margin="0,0,0,18"/>
+        <TextBox Grid.Row="2" x:Name="DiagnosticsBox" IsReadOnly="True" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="12" AutomationProperties.Name="Tanılama günlüğü"/>
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,18,0,0"><ui:Button Content="Günlüğü yenile" Click="RefreshDiagnostics_Click" Margin="0,0,10,0"/><ui:Button Content="Tanılamayı dosyaya kaydet" Click="ExportDiagnostics_Click"/></StackPanel>
+       </Grid>
+      </TabItem>
+     </TabControl>
+    </Grid>
+   </Border>
+  </Grid>
+  <Grid Grid.Row="2"><Grid.ColumnDefinitions><ColumnDefinition Width="100"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+   <TextBlock Text="FullDPI v1.5.0" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" Margin="16,0,0,0" FontSize="11"/>
+   <TextBlock Grid.Column="1" x:Name="Notice" Text="Hazır · Bağlantıyı başlatın" FontSize="12" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" Margin="22,0,16,0" TextTrimming="CharacterEllipsis"/>
+  </Grid>
+ </Grid>
+</ui:FluentWindow>

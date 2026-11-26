@@ -1,0 +1,17 @@
+**/bin/
+**/obj/
+.tools/
+artifacts/
+engine/*.exe
+engine/*.dll
+engine/*.sys
+
+# Yerel tanılama kayıtları (kişisel ağ bilgisi içerir)
+diagnostics.log
+connection.json
+error.txt
+
+# Derleme çıktıları
+*.apk
+*.user
+.vs/

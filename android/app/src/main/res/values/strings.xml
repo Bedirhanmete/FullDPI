@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FullDPI Mobil</string>
+
+    <string name="status_off">Bağlı değil</string>
+    <string name="status_starting">Bağlanıyor…</string>
+    <string name="status_on">Bağlı</string>
+    <string name="status_error">Hata</string>
+
+    <string name="btn_start">BAŞLAT</string>
+    <string name="btn_stop">DURDUR</string>
+
+    <string name="hint">Discord\'u başlattıktan sonra tamamen kapatıp yeniden açın.</string>
+    <string name="label_dns">DNS</string>
+    <string name="label_method">Yöntem</string>
+
+    <string-array name="dns_options">
+        <item>Cloudflare (1.1.1.1)</item>
+        <item>Google (8.8.8.8)</item>
+        <item>Quad9 (9.9.9.9)</item>
+    </string-array>
+
+    <string-array name="method_options">
+        <item>TLS kaydı + TCP bölme (önerilen)</item>
+        <item>Yalnızca TCP bölme</item>
+        <item>Yalnızca TLS kaydı bölme</item>
+    </string-array>
+
+    <string name="channel_name">FullDPI çalışıyor</string>
+    <string name="notif_connecting">Bağlanıyor…</string>
+    <string name="notif_connected">Bağlı</string>
+    <string name="err_no_discord">Discord yüklü değil</string>
+    <string name="err_vpn_denied">VPN izni verilmedi</string>
+
+    <string name="selftest_running">Bağlantı test ediliyor…</string>
+    <string name="selftest_ok">Discord API erişimi başarılı</string>
+    <string name="selftest_fail">Test başarısız: %1$s</string>
+    <string name="label_fake_packets">Ses için sahte paket (önerilen)</string>
+    <string name="udp_info">Ses/UDP: %1$d akış · DNS: %2$d</string>
+    <string name="conn_info">Aktif bağlantı: %1$d · Hata sayısı: %2$d</string>
+    <string name="last_error">Son hata: %1$s</string>
+</resources>

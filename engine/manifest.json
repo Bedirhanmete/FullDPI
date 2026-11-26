@@ -1,0 +1,15 @@
+{
+  "version": "0.2.3rc3-2",
+  "prerelease": true,
+  "source": "https://github.com/ValdikSS/GoodbyeDPI/releases/tag/0.2.3rc3",
+  "archive_sha256": "37f96b32d050dadcc930a639eba68e1ccd57ed5c04a5f77dfca908f01905a4c5",
+  "files": {
+    "goodbyedpi.exe": "8d412b094bb9c137ff25ba9a794d1122ecc84bb776debff6c249723a13cc31cd",
+    "WinDivert.dll": "6110bfa44667405179c3e15e12af1b62037e447ed59b054b19042032995e6c7e",
+    "WinDivert64.sys": "e69b5ba3f0cd6cfb2983e442636e7f0b342b61b15264b0328317d4559c82cf50",
+    "LICENSE-getline.txt": "ec5f8e03fccb3842cc62ad79ea5f6f6058988e2721a3e6566e8fb72786d485c4",
+    "LICENSE-goodbyedpi.txt": "e03ba41d7fab20700769fe4118bab50d800cb74f990353a05d2f5fff1c228363",
+    "LICENSE-uthash.txt": "d3c6556e48104c31e3e0c62238c749c2a09ca79ee87da50b9cd29c6c9027d57d",
+    "LICENSE-windivert.txt": "e5453b2e71e4c4dcdb89a2539655add3a63202521cf3012b768e8bfeda199312"
+  }
+}
