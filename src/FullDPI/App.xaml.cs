@@ -103,6 +103,7 @@ public partial class App : System.Windows.Application
             MainWindow = window; window.Show();
             if (e.Args.Contains("--startup") && window.Settings.MinimizeToTray) window.Hide();
             if (e.Args.Contains("--connect")) await window.ConnectOnLaunchAsync();
+            else if (e.Args.Contains("--startup") && window.Settings.ConnectOnStartup) await window.ConnectOnStartupAsync();
         }
         catch (Exception ex)
         {

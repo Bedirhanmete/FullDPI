@@ -12,6 +12,7 @@ public sealed class Settings
     public string Theme { get; set; } = "Dark";
     public bool StartWithWindows { get; set; }
     public bool MinimizeToTray { get; set; } = true;
+    public bool ConnectOnStartup { get; set; } = true;
     public int Ttl { get; set; } = 5;
     public string Profile { get; set; } = "Auto";
     public bool BrowserCompatibility { get; set; } = true;

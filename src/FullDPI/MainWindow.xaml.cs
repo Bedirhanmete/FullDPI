@@ -32,6 +32,43 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
     internal void RestoreForLifecycleTest() => Restore();
     internal Task ConnectOnLaunchAsync() => RunAsync(() => engine.StartAsync(Settings));
 
+    /// <summary>Windows logon: wait up to 60 s for a routed network, then connect; retry once if the session failed.</summary>
+    internal async Task ConnectOnStartupAsync()
+    {
+        for (var i = 0; i < 60 && !HasRoutedNetwork() && !closed; i++) { Notice.Text = "Ağ bağlantısı bekleniyor…"; await Task.Delay(1000); }
+        for (var attempt = 0; attempt < 2 && !closed; attempt++)
+        {
+            if (attempt > 0) { Notice.Text = "Otomatik bağlantı yeniden deneniyor…"; await Task.Delay(10000); }
+            await RunAsync(() => engine.StartAsync(Settings));
+            if (engine.HasSession) return;
+        }
+    }
+
+    private static bool HasRoutedNetwork()
+    {
+        try {
+            return System.Net.NetworkInformation.NetworkInterface.GetIsNetworkAvailable() &&
+                System.Net.NetworkInformation.NetworkInterface.GetAllNetworkInterfaces().Any(n =>
+                    n.OperationalStatus == System.Net.NetworkInformation.OperationalStatus.Up &&
+                    n.NetworkInterfaceType != System.Net.NetworkInformation.NetworkInterfaceType.Loopback &&
+                    n.GetIPProperties().GatewayAddresses.Count > 0);
+        } catch (System.Net.NetworkInformation.NetworkInformationException) { return false; }
+    }
+
+    private async void QuickStartup_Click(object sender, RoutedEventArgs e)
+    {
+        var enabled = QuickStartupToggle.IsChecked == true;
+        await RunAsync(async () => {
+            try {
+                await SystemPolicy.SetStartupAsync(enabled);
+                Settings.StartWithWindows = enabled; Settings.ConnectOnStartup = enabled || Settings.ConnectOnStartup;
+                SettingsStore.Save(Settings); viewRevision++;
+                StartupBox.IsChecked = enabled; ConnectStartupBox.IsChecked = Settings.ConnectOnStartup;
+                Notice.Text = enabled ? "Windows açılışında başlayıp otomatik bağlanacak." : "Windows ile başlatma kapatıldı.";
+            } catch { QuickStartupToggle.IsChecked = Settings.StartWithWindows; throw; }
+        });
+    }
+
     public MainWindow(bool previewMode = false)
     {
         preview = previewMode;
@@ -45,6 +82,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         ThemeBox.SelectedValue = Settings.Theme; TtlBox.Text = Settings.Ttl.ToString();
         ProfileBox.SelectedValue = Settings.Profile;
         StartupBox.IsChecked = Settings.StartWithWindows; TrayBox.IsChecked = Settings.MinimizeToTray;
+        ConnectStartupBox.IsChecked = Settings.ConnectOnStartup; QuickStartupToggle.IsChecked = Settings.StartWithWindows;
         BrowserBox.IsChecked = Settings.BrowserCompatibility;
         BackendBox.SelectedValue = Settings.Backend;
         QuicBox.IsChecked = Settings.Packets.BlockQuic;
@@ -277,7 +315,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
             Targets = targets.ToList(), Exclusions = exclusions.ToList(),
             Provider = (string?)ProviderBox.SelectedValue ?? "Cloudflare", CustomDns = CustomDnsBox.Text.Trim(),
             Theme = (string?)ThemeBox.SelectedValue ?? "Dark", MinimizeToTray = TrayBox.IsChecked == true,
-            StartWithWindows = StartupBox.IsChecked == true,
+            StartWithWindows = StartupBox.IsChecked == true, ConnectOnStartup = ConnectStartupBox.IsChecked == true,
             Profile = (string?)ProfileBox.SelectedValue ?? "Auto",
             BrowserCompatibility = BrowserBox.IsChecked == true,
             Backend = (string?)BackendBox.SelectedValue ?? "GoodbyeDPI",
@@ -289,7 +327,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         _ = updated.DnsServers();
         if (updated.Backend == "Native") updated.Packets.Options(updated.Ttl).Validate();
         await SystemPolicy.SetStartupAsync(updated.StartWithWindows);
-        SettingsStore.Save(updated); Settings = updated; viewRevision++; ApplyTheme(); Notice.Text = "Ayarlar kaydedildi.";
+        SettingsStore.Save(updated); Settings = updated; viewRevision++; ApplyTheme(); QuickStartupToggle.IsChecked = updated.StartWithWindows; Notice.Text = "Ayarlar kaydedildi.";
     });
     private void ApplyTheme()
     {
@@ -321,7 +359,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         var report = engine.Report;
         var logPath = Path.Combine(SystemPolicy.Root, "diagnostics.log");
         var log = File.Exists(logPath) ? string.Join(Environment.NewLine, File.ReadLines(logPath).TakeLast(160)) : "Henüz günlük kaydı yok.";
-        return $"FullDPI 1.5.0\nDNS: {Settings.Provider}\nProfil: {EngineProfiles.Name(report.Profile)}\nAPI: {report.ApiVerified} | HTTP/2: {report.Http2Verified} | Manifest: {report.UpdateManifestVerified} | Gateway: {report.GatewayVerified}\n{report.Detail}\n\n{log}";
+        return $"FullDPI 1.6.0\nDNS: {Settings.Provider}\nProfil: {EngineProfiles.Name(report.Profile)}\nAPI: {report.ApiVerified} | HTTP/2: {report.Http2Verified} | Manifest: {report.UpdateManifestVerified} | Gateway: {report.GatewayVerified}\n{report.Detail}\n\n{log}";
     }
     private void RefreshDiagnostics_Click(object sender, RoutedEventArgs e)
     { try { DiagnosticsBox.Text = DiagnosticText(); } catch (Exception ex) { Notice.Text = ex.Message; } }

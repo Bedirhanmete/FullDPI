@@ -1,4 +1,4 @@
-param(
+﻿param(
     [ValidateSet('Initialize','Apply','Cleanup','Startup')][string]$Action,
     [string]$StatePath,
     [string]$Executable,
@@ -28,6 +28,7 @@ if ($Action -eq 'Startup') {
         $user = [Security.Principal.WindowsIdentity]::GetCurrent().Name
         $taskAction = New-ScheduledTaskAction -Execute $Executable -Argument '--startup'
         $trigger = New-ScheduledTaskTrigger -AtLogOn -User $user
+        $trigger.Delay = 'PT10S'  # let the network stack come up after logon
         $principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -RunLevel Highest
         $settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit ([TimeSpan]::Zero) -MultipleInstances IgnoreNew -StartWhenAvailable
         Register-ScheduledTask -TaskName $name -Action $taskAction -Trigger $trigger -Principal $principal -Settings $settings -Force | Out-Null

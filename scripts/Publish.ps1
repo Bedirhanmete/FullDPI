@@ -11,6 +11,6 @@ foreach ($file in $manifest.files.PSObject.Properties) {
     $hash = (Get-FileHash -LiteralPath (Join-Path $root "engine\$($file.Name)") -Algorithm SHA256).Hash
     if ($hash -ine $file.Value) { throw "Motor dosyası özeti uyuşmuyor: $($file.Name)" }
 }
-dotnet publish (Join-Path $root 'src\FullDPI\FullDPI.csproj') -c Release -r $Runtime --self-contained true -o (Join-Path $root 'artifacts\publish-v1.5.0')
+dotnet publish (Join-Path $root 'src\FullDPI\FullDPI.csproj') -c Release -r $Runtime --self-contained true -o (Join-Path $root 'artifacts\publish-v1.6.0')
 if ($LASTEXITCODE -ne 0) { throw 'Publish başarısız.' }
-Write-Host 'Hazır: artifacts/publish-v1.5.0. Inno Setup ile installer/FullDPI.iss dosyasını derleyin.'
+Write-Host 'Hazır: artifacts/publish-v1.6.0. Inno Setup ile installer/FullDPI.iss dosyasını derleyin.'

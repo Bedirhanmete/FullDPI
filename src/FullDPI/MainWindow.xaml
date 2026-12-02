@@ -77,6 +77,10 @@
            <ui:Button x:Name="RetestButton" Grid.Column="2" Click="Retest_Click" Margin="8,0,0,0" Padding="8,6" ToolTip="Bağlantıyı yeniden test et"><Image Source="{StaticResource ReferenceRefreshIcon}" Width="18" Height="18"/></ui:Button>
           </Grid>
           <DockPanel Margin="0,10,0,0">
+           <ui:ToggleSwitch x:Name="QuickStartupToggle" DockPanel.Dock="Right" Click="QuickStartup_Click" AutomationProperties.Name="Windows ile başlat ve otomatik bağlan"/>
+           <TextBlock Text="Windows ile başlat ve bağlan" VerticalAlignment="Center" FontSize="13"/>
+          </DockPanel>
+          <DockPanel Margin="0,10,0,0">
            <ui:Button DockPanel.Dock="Right" Content="Siteleri düzenle" Click="OpenDomains_Click" Padding="8,3" FontSize="12"/>
            <TextBlock x:Name="TargetCount" Style="{StaticResource Caption}" VerticalAlignment="Center"/>
           </DockPanel>
@@ -143,7 +147,7 @@
          <ComboBox x:Name="ProfileBox" SelectedValuePath="Tag" Margin="0,0,0,18"><ComboBoxItem Tag="Auto" Content="Otomatik (önerilen)"/><ComboBoxItem Tag="SniAutoTtl" Content="SNI bölme + otomatik TTL"/><ComboBoxItem Tag="SniCombined" Content="SNI bölme + çift sahte paket"/><ComboBoxItem Tag="AutoTtlCombined" Content="Otomatik TTL + çift sahte paket"/><ComboBoxItem Tag="SniFragment" Content="SNI üzerinden TCP bölme"/><ComboBoxItem Tag="WrongSequence" Content="Ters bölme + sıra numarası"/><ComboBoxItem Tag="Fragment" Content="Yalnızca TCP bölme"/><ComboBoxItem Tag="Checksum" Content="Ters bölme + sağlama toplamı"/><ComboBoxItem Tag="AutoTtl" Content="Otomatik TTL"/><ComboBoxItem Tag="FixedTtl" Content="Sabit TTL (gelişmiş)"/></ComboBox>
          <TextBlock Text="Sahte paket TTL (C# motor / Sabit TTL profili)" Margin="0,0,0,8"/><TextBox x:Name="TtlBox" AutomationProperties.Name="Sabit TTL" Margin="0,0,0,18"/>
          <TextBlock Text="Görünüm" Margin="0,0,0,8"/><ComboBox x:Name="ThemeBox" SelectedValuePath="Content" Margin="0,0,0,20"><ComboBoxItem Content="Dark"/><ComboBoxItem Content="Light"/></ComboBox>
-         <CheckBox x:Name="StartupBox" Content="Windows oturum açılışında çalıştır" Margin="0,0,0,14"/><CheckBox x:Name="TrayBox" Content="Kapatırken sistem tepsisine gönder" Margin="0,0,0,22"/>
+         <CheckBox x:Name="StartupBox" Content="Windows oturum açılışında çalıştır" Margin="0,0,0,10"/><CheckBox x:Name="ConnectStartupBox" Content="Açılışta otomatik bağlan" Margin="24,0,0,14"/><CheckBox x:Name="TrayBox" Content="Kapatırken sistem tepsisine gönder" Margin="0,0,0,22"/>
          <CheckBox x:Name="BrowserBox" Content="Hedef sitelerde tarayıcı uyumluluğu" Margin="0,0,0,8"/>
          <TextBlock Text="Yalnızca hedeflerde HTTPS/SVCB DNS duyurularını bastırır; ECH ile alan adının gizlenmesini azaltır. Tarayıcının özel DNS ayarı bu tercihi atlayabilir." Style="{StaticResource Caption}" Margin="0,0,0,18"/>
          <ui:Button Content="Ayarları kaydet" Click="SaveSettings_Click" HorizontalAlignment="Left"/>
@@ -153,7 +157,7 @@
       <TabItem>
        <Grid>
         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-        <StackPanel Orientation="Horizontal" Margin="0,0,0,22"><Image Source="Assets/Logo.png" Width="80" Height="80"/><StackPanel VerticalAlignment="Center" Margin="18,0,0,0"><TextBlock Text="FullDPI" FontSize="28" FontWeight="SemiBold"/><TextBlock Text="v1.5.0 · Seçici DPI &amp; şifreli DNS" Style="{StaticResource Caption}" Margin="0,6,0,0"/></StackPanel></StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,22"><Image Source="Assets/Logo.png" Width="80" Height="80"/><StackPanel VerticalAlignment="Center" Margin="18,0,0,0"><TextBlock Text="FullDPI" FontSize="28" FontWeight="SemiBold"/><TextBlock Text="v1.6.0 · Seçici DPI &amp; şifreli DNS" Style="{StaticResource Caption}" Margin="0,6,0,0"/></StackPanel></StackPanel>
         <TextBlock Grid.Row="1" Text="Motorun çalışması, Discord erişiminin doğrulanması ve sesli görüşme desteği ayrı durumlardır. Kayıt bağlantı testinin hangi aşamada kaldığını gösterir." Style="{StaticResource Caption}" Margin="0,0,0,18"/>
         <TextBox Grid.Row="2" x:Name="DiagnosticsBox" IsReadOnly="True" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="12" AutomationProperties.Name="Tanılama günlüğü"/>
         <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,18,0,0"><ui:Button Content="Günlüğü yenile" Click="RefreshDiagnostics_Click" Margin="0,0,10,0"/><ui:Button Content="Tanılamayı dosyaya kaydet" Click="ExportDiagnostics_Click"/></StackPanel>
@@ -164,7 +168,7 @@
    </Border>
   </Grid>
   <Grid Grid.Row="2"><Grid.ColumnDefinitions><ColumnDefinition Width="100"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-   <TextBlock Text="FullDPI v1.5.0" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" Margin="16,0,0,0" FontSize="11"/>
+   <TextBlock Text="FullDPI v1.6.0" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" Margin="16,0,0,0" FontSize="11"/>
    <TextBlock Grid.Column="1" x:Name="Notice" Text="Hazır · Bağlantıyı başlatın" FontSize="12" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" Margin="22,0,16,0" TextTrimming="CharacterEllipsis"/>
   </Grid>
  </Grid>

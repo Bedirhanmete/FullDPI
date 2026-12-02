@@ -1,6 +1,6 @@
 #define AppName "FullDPI"
-#define AppVersion "1.5.0"
-#define PublishDir "..\artifacts\publish-v1.5.0"
+#define AppVersion "1.6.0"
+#define PublishDir "..\artifacts\publish-v1.6.0"
 #ifnexist PublishDir + "\FullDPI.exe"
   #error "Önce scripts/Publish.ps1 çalıştırılmalıdır."
 #endif
